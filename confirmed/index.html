@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed · Beatlace</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="">Beatlace</a>
+  <nav class="links"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <section class="hero">
+    <img src="/icon.png" alt="Beatlace logo">
+    <h1 id="title">You're all set</h1>
+    <p id="text">Your email is confirmed. Head back to the Beatlace app and log in.</p>
+  </section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  © 2026 Beatlace · <a href="/terms/">Terms of Use</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/support/">Support</a>
+</div></footer>
+<script>
+  // If the link was old or already used, Supabase sends us here with an error
+  var info = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+  if (info.get('error')) {
+    document.getElementById('title').textContent = 'That link has expired';
+    document.getElementById('text').textContent =
+      "It may have been used already: try logging in to the app. If that doesn't work, sign up again to get a new link, or email support@beatlace.com.";
+  }
+</script>
+</body>
+</html>
